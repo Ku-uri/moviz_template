@@ -1,7 +1,8 @@
 <?php
+require_once "libs/pdo.php";
 require_once "libs/movie.php";
 require_once "templates/header.php";
-$movies = getMovies();
+$movies = getMovies($pdo);
 ?>
 
 <div class="container col-xxl-8 px-4 py-5">
@@ -24,14 +25,14 @@ $movies = getMovies();
         <div class="col-md-4 my-2">
             <div class="card w-100">
                 <img 
-                    src="<?= htmlspecialchars($movie['image'] ?? 'https://placehold.co/600x400?text=Exemple') ?>"
+                    src="<?= htmlspecialchars($movie["image"] ?? 'https://placehold.co/600x400?text=Exemple') ?>"
                     class="card-img-top"
                     style ="height: 240px; object-fit: cover;"
-                    alt="<?= htmlspecialchars($movie['title']) ?>"
+                    alt="<?= htmlspecialchars($movie["title"]) ?>"
                 >
                 <div class="card-body">
-                    <h5 class="card-title"><?= $movie['title'] ?></h5>
-                    <a href="movie_details.php?id=<?= $index ?>" class="btn btn-primary">En savoir plus</a>
+                    <h5 class="card-title"><?= $movie["title"] ?></h5>
+                    <a href="movie_details.php?id=<?= $movie["id"] ?>" class="btn btn-primary">En savoir plus</a>
                 </div>
             </div>
         </div>
